@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { REPO, parseRelease, evaluateDemoClient } from './release.mjs';
+const meta={schemaVersion:1,simulated:true,versionCode:2,versionName:'0.1.2-demo',sha256:'a'.repeat(64),sizeBytes:512};
+const name='LatinoRP-DEMO-2-NO-INSTALABLE.apk';
+const fixture={tag_name:'demo-v0.1.2',body:'```json\n'+JSON.stringify(meta)+'\n```',assets:[{name,state:'uploaded',size:512,browser_download_url:`https://github.com/${REPO}/releases/download/demo-v0.1.2/${name}`,digest:`sha256:${meta.sha256}`} ]};
+const release=parseRelease(fixture);
+assert.equal(evaluateDemoClient(null,release).state,'install');
+assert.equal(evaluateDemoClient(1,release).state,'update');
+assert.equal(evaluateDemoClient(2,release).state,'ready');
+assert.equal(evaluateDemoClient(3,release).state,'unknown');
+assert.equal(evaluateDemoClient(2,null).state,'unavailable');
+assert.throws(()=>parseRelease({...fixture,draft:true}));
+assert.throws(()=>parseRelease({...fixture,assets:[]}));
+assert.throws(()=>parseRelease({...fixture,assets:[{...fixture.assets[0],digest:'sha256:wrong'}]}));
+assert.throws(()=>parseRelease({...fixture,body:'```json\n'+JSON.stringify({...meta,simulated:false})+'\n```'}));
+console.log('9 pruebas superadas.');
