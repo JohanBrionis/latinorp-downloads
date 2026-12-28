@@ -1,0 +1,69 @@
+name: Publicar demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: demo-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar contrato
+        run: node demo-tests.mjs
+      - name: Generar archivo no instalable
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python - <<'PY'
+          import os, json, hashlib, zipfile
+          from pathlib import Path
+          code = 100 + int(os.environ['RUN_NUMBER'])
+          name = f'LatinoRP-DEMO-{code}-NO-INSTALABLE.apk'
+          version = f'0.1.{code}-demo'
+          tag = f'demo-v0.1.{code}'
+          with zipfile.ZipFile(name, 'w', zipfile.ZIP_DEFLATED) as z:
+              z.writestr('LEEME.txt', 'Archivo de simulacion. NO es un APK instalable. No contiene ningun juego.')
+              z.writestr('metadata.json', json.dumps({'simulated':True,'versionCode':code,'versionName':version}))
+          p = Path(name)
+          with zipfile.ZipFile(p) as z:
+              meta = json.loads(z.read('metadata.json'))
+          meta.update(schemaVersion=1, sizeBytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+          fence = chr(96) * 3
+          Path('release-notes.md').write_text('Simulacion: archivo NO instalable. No contiene el juego.\n\n'+fence+'json\n'+json.dumps(meta, indent=2)+'\n'+fence+'\n')
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write(f'RELEASE_TAG={tag}\nFILE={name}\nHASH={meta["sha256"]}\nCODE={code}\n')
+          PY
+      - name: Publicar y comprobar descarga
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "La version ya existe; ejecuta un nuevo workflow."
+            exit 1
+          fi
+          if current=$(gh release view --json tagName --jq .tagName 2>/dev/null); then
+            [[ "$current" =~ ^demo-v0\.1\.([0-9]+)$ ]] || { echo "No se reemplazaran releases no demo."; exit 1; }
+            (( CODE > BASH_REMATCH[1] )) || { echo "Version no ascendente."; exit 1; }
+          fi
+          gh release create "$RELEASE_TAG" "$FILE" --title "LatinoRP Demo $CODE" --notes-file release-notes.md --draft
+          mkdir -p verify
+          gh release download "$RELEASE_TAG" --pattern "$FILE" --dir verify
+          printf '%s  %s\n' "$HASH" "verify/$FILE" | sha256sum -c -
+          gh release edit "$RELEASE_TAG" --draft=false --latest
+          test "$(gh release view --json tagName --jq .tagName)" = "$RELEASE_TAG"
+          gh release view "$RELEASE_TAG" --json url,assets
+      - name: Retirar solo releases demo anteriores
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release list --limit 100 --json tagName,isDraft --jq '.[] | select(.isDraft == false) | .tagName' |
+          while IFS= read -r old; do
+            if [[ "$old" =~ ^demo-v0\.1\.[0-9]+$ && "$old" != "$RELEASE_TAG" ]]; then
+              gh release delete "$old" --yes
+            fi
+          done
