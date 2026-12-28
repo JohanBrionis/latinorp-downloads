@@ -1,23 +1,111 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151124">
-<title>Descargas | LatinoRP</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>Descargar LatinoRP</title>
 <style>
-:root{color-scheme:dark;--bg:#12101b;--panel:#211a31;--line:#ffffff19;--ink:#fff8e9;--muted:#b8adca;--gold:#ffce75;--violet:#a884f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.5}a{color:inherit}button,a{font:inherit}.wrap{width:min(100% - 36px,1050px);margin:auto}header{padding:24px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{font-weight:950;font-size:22px;letter-spacing:-1px}.brand span{color:var(--gold)}.tag{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);border:1px solid #ffce7545;padding:5px 11px;border-radius:20px}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#2b1e44 8%,#49305f 52%,#b8736c 150%);border:1px solid var(--line);border-radius:24px;padding:clamp(25px,6vw,64px);min-height:320px}.hero:before{content:'';position:absolute;z-index:-1;right:9%;top:16%;width:170px;height:170px;border-radius:50%;background:linear-gradient(#ffd197,#ef9c77);opacity:.7;box-shadow:0 0 80px #ffb27b66}.city{position:absolute;z-index:-1;inset:auto 0 0;height:57%;background:linear-gradient(90deg,#1a1428,#1d142a);clip-path:polygon(0 100%,0 81%,7% 81%,7% 66%,16% 66%,16% 83%,25% 83%,25% 48%,34% 48%,34% 73%,43% 73%,43% 55%,50% 55%,50% 82%,58% 82%,58% 35%,65% 35%,65% 53%,72% 53%,72% 15%,78% 15%,78% 58%,84% 58%,84% 41%,90% 41%,90% 64%,100% 64%,100% 100%);opacity:.85}.eyebrow{color:var(--gold);letter-spacing:2px;font-weight:750;font-size:12px;text-transform:uppercase}h1{font-size:clamp(40px,8vw,76px);line-height:.96;letter-spacing:-.055em;margin:13px 0 20px;max-width:620px}p{margin:0 0 14px}.hero p{max-width:450px;color:#fff3e2}.card{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:26px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin:18px 0}h2{font-size:23px;letter-spacing:-.03em;margin:0 0 10px}.muted{color:var(--muted);font-size:14px}.details{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0;border-top:1px solid var(--line);padding-top:18px}.details div{display:grid;gap:4px}.details strong{font-size:18px}.details small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--gold);color:#221527;font-weight:850;padding:13px 18px;border:0;border-radius:10px;cursor:pointer;min-height:46px}.button.secondary{background:#ffffff11;color:var(--ink);border:1px solid var(--line)}.button[aria-disabled=true],button:disabled{opacity:.45;pointer-events:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.warning{background:#ffce7511;color:#ffe2aa;border-left:3px solid var(--gold);padding:13px;border-radius:5px;font-size:13px}.hash{overflow-wrap:anywhere;font-size:12px;color:var(--muted)}select{display:block;width:100%;padding:12px;margin:10px 0;background:#120e1d;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}.result{padding:13px;background:#ffffff09;border:1px solid var(--line);border-radius:10px;margin-top:10px}.result strong{color:var(--gold)}footer{color:var(--muted);font-size:12px;padding:7px 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero:before{right:-45px;top:35px;width:125px;height:125px}.hero{min-height:275px}.card{padding:20px}.hero h1{max-width:300px}.button{width:100%}.actions{display:grid;grid-template-columns:1fr}.tag{font-size:10px}header{padding:17px 0}}
+:root{color-scheme:dark;--bg:#100d18;--ink:#fff9f1;--muted:#b9adc8;--gold:#ffcc76;--border:#ffffff18}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 75% 10%,#2d1b37 0,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.page{width:min(1240px,calc(100% - 72px));min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:32px 0 40px}
+.header{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}
+.wordmark{display:inline-flex;align-items:center;gap:11px;font-weight:950;letter-spacing:-.075em;font-size:28px;line-height:1}
+.wordmark span{color:var(--gold)}
+.mark{width:34px;height:34px;display:grid;place-items:center;background:var(--gold);color:#211425;border-radius:9px;box-shadow:0 0 24px #ffcc7620;font-size:20px;font-weight:950;letter-spacing:-.09em;transform:rotate(-5deg)}
+.platform{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:650}
+.platform:before{content:"";width:7px;height:7px;background:var(--gold);border-radius:50%}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--border);border-radius:28px;background:#1a1125;min-height:clamp(470px,65vh,670px);display:grid;align-items:center;box-shadow:0 28px 90px #0006}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#160f20 0%,#160f20f0 21%,#180f22d9 37%,#1a11266b 55%,transparent 77%),linear-gradient(0deg,#100d188f,transparent 38%);pointer-events:none}
+.content{max-width:600px;padding:clamp(32px,6vw,79px);position:relative}
+h1{font-size:clamp(56px,6.9vw,95px);font-weight:900;letter-spacing:-.07em;line-height:.93;margin:0 0 37px;text-wrap:balance}
+h1 span{display:block;color:var(--gold)}
+.meta{margin:0 0 26px;display:grid;grid-template-columns:max-content max-content;gap:0}
+.meta>div{display:flex;flex-direction:column;gap:4px;padding-right:27px}
+.meta>div+div{border-left:1px solid #ffffff26;padding:0 0 0 27px}
+.meta dt{color:var(--muted);font-weight:650;letter-spacing:.07em;text-transform:uppercase;font-size:11px}
+.meta dd{margin:0;font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
+.download{width:min(100%,355px);display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:17px 20px;border:0;border-radius:13px;background:linear-gradient(125deg,#ffe09c,#ffbd64);color:#211527;font-size:18px;font-weight:850;letter-spacing:-.02em;cursor:pointer;box-shadow:0 10px 38px #f5a94336;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;text-align:left}
+.download:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 15px 45px #f5a94355;filter:brightness(1.05)}
+.download:active:not(:disabled){transform:translateY(1px)}
+.download:disabled{cursor:wait;filter:saturate(.6);opacity:.72}
+.download:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.arrow{width:29px;height:29px;border:1px solid #21152730;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1}
+.note{font-size:13px;color:#d7cadd;margin:14px 0 0;line-height:1.45;max-width:355px}
+#status:empty{display:none}
+#status{max-width:355px;margin:13px 0 0;color:#ffdfa0;font-size:13px;line-height:1.45}
+@media(max-width:760px){
+.page{width:calc(100% - 32px);padding:20px 0 27px;justify-content:flex-start}
+.header{margin-bottom:15px}
+.wordmark{font-size:24px;gap:8px}.mark{width:29px;height:29px;font-size:17px}
+.platform{font-size:12px}
+.hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;border-radius:22px}
+.hero-art{width:100%;height:280px;inset:0 0 auto;object-position:82% center}
+.hero:after{background:linear-gradient(180deg,transparent 7%,#1a112533 26%,#1a1125 47%,#1a1125 100%)}
+.content{padding:210px 23px 29px;max-width:none}
+h1{font-size:clamp(48px,11.7vw,76px);margin-bottom:25px;line-height:.95}
+.meta{margin-bottom:23px}
+.meta>div{padding-right:20px}.meta>div+div{padding-left:20px}
+.meta dd{font-size:17px}
+.download{width:100%;min-height:60px}
+.note,#status{max-width:none}
+}
+@media(max-width:360px){.content{padding-left:18px;padding-right:18px}.meta{gap:0}.meta dd{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.download{transition:none}}
 </style>
 </head>
-<body><main class="wrap">
-<header><div class="brand">LATINO<span>RP</span></div><span class="tag">Entorno de prueba</span></header>
-<section class="hero"><div class="city"></div><div class="eyebrow">Centro de descargas</div><h1>Tu próxima<br>versión.</h1><p>Consulta la publicación vigente y descarga el archivo de prueba para comprobar el flujo de actualizaciones.</p></section>
-<div class="grid">
-<section class="card" aria-labelledby="download-title"><h2 id="download-title">Versión disponible</h2><p class="muted" id="status" role="status" aria-live="polite">Consultando GitHub Releases…</p><div class="details"><div><small>Versión</small><strong id="version">—</strong></div><div><small>Código</small><strong id="code">—</strong></div><div><small>Tamaño</small><strong id="size">—</strong></div></div><div class="actions"><a class="button" id="download" aria-disabled="true">Descargar archivo de prueba ↓</a><button class="button secondary" id="refresh">Reintentar</button></div><p class="warning"><strong>SIMULACIÓN:</strong> no es un APK instalable, no contiene el juego y no permite conectarse al servidor. No intentes instalarlo.</p><p class="hash" id="hash"></p></section>
-<section class="card" id="updates"><h2>Simulador del launcher</h2><p class="muted">Prueba el mensaje y la acción que vería un jugador. No accede a tu dispositivo.</p><label for="installed" class="muted">Versión instalada (simulada)</label><select id="installed"><option value="none">No instalado</option><option value="old">Una versión anterior</option><option value="current">Versión vigente</option><option value="unknown">Versión desconocida</option></select><div class="result" aria-live="polite"><strong id="state-title">Verificando…</strong><div class="muted" id="state-detail"></div></div><div class="actions"><button class="button secondary" id="state-action" disabled>Verificar</button></div><p class="muted" id="feedback" role="status"></p></section>
-</div><footer><span>LatinoRP · Prueba de distribución</span><a href="https://github.com/JohanBrionis/latinorp-downloads/releases/latest">Ver publicación en GitHub ↗</a></footer>
-</main><script type="module">
-import { RELEASE_URL, parseRelease, evaluateDemoClient } from './release.mjs';
-const $=id=>document.getElementById(id);let release=null,state=null;
-function render(){let installed=null;switch($('installed').value){case 'old':installed=release?Math.max(0,release.versionCode-1):1;break;case 'current':installed=release?.versionCode;break;case 'unknown':installed=release?release.versionCode+1:999;break;}if($('installed').value==='old'&&installed===0)installed=0;state=evaluateDemoClient(installed,release);if($('installed').value==='old'&&release?.versionCode===1)state={state:'update',title:'Actualización requerida',detail:'La versión de prueba anterior no coincide con la vigente (1).',action:'Actualizar demo'};$('state-title').textContent=state.title;$('state-detail').textContent=state.detail;$('state-action').textContent=state.action;$('state-action').disabled=false;$('feedback').textContent='';}
-async function load(){release=null;$('download').removeAttribute('href');$('download').setAttribute('aria-disabled','true');$('refresh').disabled=true;$('status').textContent='Consultando GitHub Releases…';for(const k of ['version','code','size'])$(k).textContent='—';$('hash').textContent='';render();try{const response=await fetch(RELEASE_URL,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw Error(response.status===404?'Todavía no hay una publicación de prueba.':'No se pudo consultar GitHub.');release=parseRelease(await response.json());$('status').textContent='Publicación vigente · simulación';$('version').textContent=release.versionName;$('code').textContent=release.versionCode;$('size').textContent=`${(release.sizeBytes/1024).toFixed(2)} KB`;$('hash').textContent=`SHA-256: ${release.sha256}`;$('download').href=release.downloadUrl;$('download').removeAttribute('aria-disabled');}catch(e){$('status').textContent=e.message+' Reintenta en unos momentos.';}finally{$('refresh').disabled=false;render();}}
-$('refresh').addEventListener('click',load);$('installed').addEventListener('change',render);$('state-action').addEventListener('click',()=>{if(state.state==='unavailable')return load();if(state.state==='ready'){$('feedback').textContent='Entrada simulada aceptada; no se ha iniciado ningún juego.';return;}if(release)$('download').focus();$('download-title').scrollIntoView({behavior:'smooth',block:'center'});});load();
-</script></body></html>
+<body>
+<main class="page">
+<header class="header">
+<div class="wordmark" aria-label="LatinoRP"><span class="mark" aria-hidden="true">L</span><div>LATINO<span>RP</span></div></div>
+<span class="platform">Android</span>
+</header>
+<section class="hero" aria-labelledby="title">
+<img class="hero-art" src="city-hero.jpg" alt="" width="1672" height="941" fetchpriority="high">
+<div class="content">
+<h1 id="title">Descarga <span>LatinoRP</span></h1>
+<dl class="meta" aria-live="polite">
+<div><dt>Versión</dt><dd id="version">—</dd></div>
+<div><dt>Peso</dt><dd id="size">—</dd></div>
+</dl>
+<button class="download" type="button" id="download" aria-describedby="note" disabled><span id="button-text">Comprobando…</span><span class="arrow" aria-hidden="true">↓</span></button>
+<p class="note" id="note">Versión de prueba. El archivo de demostración no es instalable.</p>
+<p id="status" role="status" aria-live="polite"></p>
+</div>
+</section>
+</main>
+<script type="module">
+import {RELEASE_URL, parseRelease} from './release.mjs';
+const $=id=>document.getElementById(id);
+let busy=false, lastCheck=0;
+const formatSize=bytes=>bytes>=1024**3?(bytes/1024**3).toFixed(2)+' GB':bytes>=1024**2?(bytes/1024**2).toFixed(1)+' MB':bytes>=1024?(bytes/1024).toFixed(1)+' KB':bytes+' B';
+async function check({download=false}={}){
+ if(busy)return;
+ busy=true; $('download').disabled=true; $('button-text').textContent=download?'Preparando descarga…':'Comprobando…';
+ $('status').textContent='';
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);
+ try{
+  const result=await fetch(RELEASE_URL,{cache:'no-cache',headers:{Accept:'application/vnd.github+json'},signal:ctl.signal});
+  if(!result.ok)throw Error();
+  const release=parseRelease(await result.json());
+  $('version').textContent=release.versionName;
+  $('size').textContent=formatSize(release.sizeBytes);
+  $('button-text').textContent='Descargar juego';
+  lastCheck=Date.now();
+  if(download)window.location.assign(release.downloadUrl);
+ }catch{
+  $('version').textContent='—';$('size').textContent='—';
+  $('button-text').textContent='Reintentar';
+  $('status').textContent='La descarga no está disponible en este momento. Vuelve a intentarlo.';
+ }finally{
+  clearTimeout(timeout);busy=false;$('download').disabled=false;
+ }
+}
+$('download').addEventListener('click',()=>check({download:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastCheck>60000)check();});
+check();
+</script>
+</body>
+</html>
