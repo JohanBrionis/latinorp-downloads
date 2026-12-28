@@ -3,30 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100d18">
-<title>Descargar LatinoRP</title>
+<meta name="theme-color" content="#090f19">
+<link rel="icon" type="image/png" href="latinorp-game-icon.png">
+<title>LatinoRP · Demostración para Android</title>
 <style>
-:root{color-scheme:dark;--bg:#100d18;--ink:#fff9f1;--muted:#b9adc8;--gold:#ffcc76;--border:#ffffff18}
+@font-face{font-family:Montserrat;src:url('Montserrat-Bold.ttf') format('truetype');font-weight:700 900;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--bg:#090f19;--ink:#f4f4f4;--muted:#bfc3ca;--gold:#f4ce42;--border:#ffffff1a}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 75% 10%,#2d1b37 0,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 75% 10%,#211e30 0,transparent 55%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .page{width:min(1240px,calc(100% - 72px));min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:32px 0 40px}
 .header{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}
-.wordmark{display:inline-flex;align-items:center;gap:11px;font-weight:950;letter-spacing:-.075em;font-size:28px;line-height:1}.wordmark span:not(.mark){color:var(--gold)}
-.mark{width:34px;height:34px;display:grid;place-items:center;background:var(--gold);color:#211425;border-radius:9px;box-shadow:0 0 24px #ffcc7620;font-size:20px;font-weight:950;letter-spacing:-.09em;transform:rotate(-5deg)}
+.wordmark{display:inline-flex;align-items:center;gap:12px;font-family:Montserrat,system-ui,sans-serif;font-weight:700;letter-spacing:-.06em;font-style:italic;font-size:26px;line-height:1}
+.wordmark span:not(.mark){color:var(--gold)}
+.launcher-logo{width:40px;height:40px;object-fit:contain;border-radius:11px;box-shadow:0 3px 14px #0007}
 .platform{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:650}
 .platform:before{content:"";width:7px;height:7px;background:var(--gold);border-radius:50%}
-.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--border);border-radius:28px;background:#1a1125;min-height:clamp(470px,65vh,670px);display:grid;align-items:center;box-shadow:0 28px 90px #0006}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--border);border-radius:28px;background:#14161a;min-height:clamp(470px,65vh,670px);display:grid;align-items:center;box-shadow:0 28px 90px #0006}
 .hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;z-index:-2}
-.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#160f20 0%,#160f20f0 21%,#180f22d9 37%,#1a11266b 55%,transparent 77%),linear-gradient(0deg,#100d188f,transparent 38%);pointer-events:none}
-.content{max-width:600px;padding:clamp(32px,6vw,79px);position:relative}
-h1{font-size:clamp(56px,6.9vw,95px);font-weight:900;letter-spacing:-.07em;line-height:.93;margin:0 0 37px;text-wrap:balance}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c111b 0%,#0f1421f0 18%,#161725df 38%,#1a192b65 56%,transparent 78%),linear-gradient(0deg,#090f198c,transparent 40%);pointer-events:none}
+.content{max-width:650px;padding:clamp(32px,5vw,68px);position:relative}.game-identity{display:flex;align-items:center;gap:18px;margin-bottom:25px}.game-icon{width:106px;height:106px;object-fit:contain;border-radius:23px;box-shadow:0 9px 28px #0007;flex-shrink:0}.game-caption{font-size:13px;font-weight:700;color:var(--gold);margin:0 0 8px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:Montserrat,system-ui,sans-serif;font-size:clamp(42px,5.2vw,67px);font-weight:700;letter-spacing:-.065em;line-height:1;margin:0;text-wrap:balance}
 h1 span{display:block;color:var(--gold)}
 .meta{margin:0 0 26px;display:grid;grid-template-columns:max-content max-content;gap:0}
 .meta>div{display:flex;flex-direction:column;gap:4px;padding-right:27px}
 .meta>div+div{border-left:1px solid #ffffff26;padding:0 0 0 27px}
 .meta dt{color:var(--muted);font-weight:650;letter-spacing:.07em;text-transform:uppercase;font-size:11px}
 .meta dd{margin:0;font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
-.download{width:min(100%,355px);display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:17px 20px;border:0;border-radius:13px;background:linear-gradient(125deg,#ffe09c,#ffbd64);color:#211527;font-size:18px;font-weight:850;letter-spacing:-.02em;cursor:pointer;box-shadow:0 10px 38px #f5a94336;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;text-align:left}
+.download{width:min(100%,355px);display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:17px 20px;border:0;border-radius:13px;background:linear-gradient(115deg,#ffe39b,#ffbf45);color:#211706;font-size:18px;font-weight:850;letter-spacing:-.02em;cursor:pointer;box-shadow:0 10px 38px #f5a94336;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;text-align:left}
 .download:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 15px 45px #f5a94355;filter:brightness(1.05)}
 .download:active:not(:disabled){transform:translateY(1px)}
 .download:disabled{cursor:wait;filter:saturate(.6);opacity:.72}
@@ -38,44 +41,44 @@ h1 span{display:block;color:var(--gold)}
 @media(max-width:760px){
 .page{width:calc(100% - 32px);padding:20px 0 27px;justify-content:flex-start}
 .header{margin-bottom:15px}
-.wordmark{font-size:24px;gap:8px}.mark{width:29px;height:29px;font-size:17px}
+.wordmark{font-size:22px;gap:8px}.launcher-logo{width:33px;height:33px;border-radius:8px}
 .platform{font-size:12px}
 .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;border-radius:22px}
 .hero-art{width:100%;height:280px;inset:0 0 auto;object-position:82% center}
-.hero:after{background:linear-gradient(180deg,transparent 7%,#1a112533 26%,#1a1125 47%,#1a1125 100%)}
-.content{padding:210px 23px 29px;max-width:none}
-h1{font-size:clamp(48px,11.7vw,76px);margin-bottom:25px;line-height:.95}
+.hero:after{background:linear-gradient(180deg,transparent 7%,#14161a33 26%,#14161a 47%,#14161a 100%)}
+.content{padding:205px 23px 27px;max-width:none}.game-identity{gap:12px;margin-bottom:23px}.game-icon{width:74px;height:74px;border-radius:15px}.game-caption{font-size:10px;margin-bottom:5px}
+h1{font-size:clamp(30px,8vw,48px);line-height:1;margin:0}
 .meta{margin-bottom:23px}
 .meta>div{padding-right:20px}.meta>div+div{padding-left:20px}
 .meta dd{font-size:17px}
 .download{width:100%;min-height:60px}
 .note,#status{max-width:none}
 }
-@media(max-width:360px){.content{padding-left:18px;padding-right:18px}.meta{gap:0}.meta dd{font-size:16px}}
+@media(max-width:360px){.game-icon{width:56px;height:56px}.game-identity{gap:9px}h1{font-size:clamp(24px,8vw,29px)}.download{font-size:16px;padding:15px}.content{padding-left:18px;padding-right:18px}.meta{gap:0}.meta dd{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.download{transition:none}}
 </style>
 </head>
 <body>
 <main class="page">
 <header class="header">
-<div class="wordmark" aria-label="LatinoRP"><span class="mark" aria-hidden="true">L</span><div>LATINO<span>RP</span></div></div>
+<div class="wordmark" aria-label="LatinoRP"><img class="launcher-logo" src="latinorp-launcher-icon.png" width="216" height="216" alt=""><div>LATINO<span>RP</span></div></div>
 <span class="platform">Android</span>
 </header>
 <section class="hero" aria-labelledby="title">
 <img class="hero-art" src="city-hero.jpg" alt="" width="1672" height="941" fetchpriority="high">
 <div class="content">
-<h1 id="title">Descarga <span>LatinoRP</span></h1>
+<div class="game-identity"><img class="game-icon" src="latinorp-game-icon.png" alt="Logotipo del juego" width="512" height="512"><div><p class="game-caption">Demo para Android</p><h1 id="title">Latino<span style="display:inline;color:var(--gold)">RP</span></h1></div></div>
 <dl class="meta" aria-live="polite">
 <div><dt>Versión</dt><dd id="version">—</dd></div>
 <div><dt>Peso</dt><dd id="size">—</dd></div>
 </dl>
 <button class="download" type="button" id="download" aria-describedby="note" disabled><span id="button-text">Comprobando…</span><span class="arrow" aria-hidden="true">↓</span></button>
-<p class="note" id="note">Versión de prueba. El archivo de demostración no es instalable.</p>
+<p class="note" id="note">Este archivo de demostración no instala el juego.</p>
 <p id="status" role="status" aria-live="polite"></p>
 </div>
 </section>
 </main>
-<script type="module">
+<noscript>Activa JavaScript para consultar la demostración.</noscript><script type="module">
 import {RELEASE_URL, parseRelease} from './release.mjs';
 const $=id=>document.getElementById(id);
 let busy=false, lastCheck=0;
@@ -91,7 +94,7 @@ async function check({download=false}={}){
   const release=parseRelease(await result.json());
   $('version').textContent=release.versionName;
   $('size').textContent=formatSize(release.sizeBytes);
-  $('button-text').textContent='Descargar juego';
+  $('button-text').textContent='Descargar demo';
   lastCheck=Date.now();
   if(download)window.location.assign(release.downloadUrl);
  }catch{
