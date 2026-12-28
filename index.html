@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090f19">
 <link rel="icon" type="image/png" href="latinorp-game-icon.png">
-<title>LatinoRP · Demostración para Android</title>
+<title>LatinoRP · Sitio oficial para Android</title>
 <style>
 @font-face{font-family:Montserrat;src:url('Montserrat-Bold.ttf') format('truetype');font-weight:700 900;font-style:normal;font-display:swap}
 :root{color-scheme:dark;--bg:#090f19;--ink:#f4f4f4;--muted:#bfc3ca;--gold:#f4ce42;--border:#ffffff1a}
@@ -29,15 +29,9 @@ h1 span{display:block;color:var(--gold)}
 .meta>div+div{border-left:1px solid #ffffff26;padding:0 0 0 27px}
 .meta dt{color:var(--muted);font-weight:650;letter-spacing:.07em;text-transform:uppercase;font-size:11px}
 .meta dd{margin:0;font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
-.download{width:min(100%,355px);display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:17px 20px;border:0;border-radius:13px;background:linear-gradient(115deg,#ffe39b,#ffbf45);color:#211706;font-size:18px;font-weight:850;letter-spacing:-.02em;cursor:pointer;box-shadow:0 10px 38px #f5a94336;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;text-align:left}
-.download:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 15px 45px #f5a94355;filter:brightness(1.05)}
-.download:active:not(:disabled){transform:translateY(1px)}
-.download:disabled{cursor:wait;filter:saturate(.6);opacity:.72}
-.download:focus-visible{outline:3px solid #fff;outline-offset:5px}
-.arrow{width:29px;height:29px;border:1px solid #21152730;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1}
+.release-state{display:flex;align-items:center;gap:11px;width:fit-content;padding:13px 19px;border-radius:14px;border:1px solid #f4ce4259;background:#251e13dc;color:#ffdb77;font-size:17px;font-weight:750}
+.release-state span{width:9px;height:9px;border-radius:50%;background:#ffcf55;box-shadow:0 0 12px #ffc74188}
 .note{font-size:13px;color:#d7cadd;margin:14px 0 0;line-height:1.45;max-width:355px}
-#status:empty{display:none}
-#status{max-width:355px;margin:13px 0 0;color:#ffdfa0;font-size:13px;line-height:1.45}
 @media(max-width:760px){
 .page{width:calc(100% - 32px);padding:20px 0 27px;justify-content:flex-start}
 .header{margin-bottom:15px}
@@ -52,10 +46,18 @@ h1{font-size:clamp(30px,8vw,48px);line-height:1;margin:0}
 .meta>div{padding-right:20px}.meta>div+div{padding-left:20px}
 .meta dd{font-size:17px}
 .download{width:100%;min-height:60px}
-.note,#status{max-width:none}
+.note{max-width:none}
 }
-@media(max-width:360px){.game-icon{width:56px;height:56px}.game-identity{gap:9px}h1{font-size:clamp(24px,8vw,29px)}.download{font-size:16px;padding:15px}.content{padding-left:18px;padding-right:18px}.meta{gap:0}.meta dd{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.download{transition:none}}
+@media(max-width:360px){.game-icon{width:56px;height:56px}.game-identity{gap:9px}h1{font-size:clamp(24px,8vw,29px)}.meta>div{padding-right:12px}.meta>div+div{padding-left:12px}.meta dt{font-size:10px}.content{padding-left:18px;padding-right:18px}.meta{gap:0}.meta dd{font-size:16px}}
+
+[hidden]{display:none!important}
+#get{width:min(100%,350px);border-radius:14px;color:#201605;background:linear-gradient(115deg,#ffe39b,#ffbf45);padding:16px 21px;font-size:18px;font-weight:800;text-decoration:none}
+#get:not([hidden]){display:flex;align-items:center;justify-content:space-between}
+#get span{font-size:23px}#get:hover{filter:brightness(1.08)}
+#retry,summary{font:inherit;font-size:13px;color:#ffda73;cursor:pointer}
+#retry{background:none;border:0;text-decoration:underline;padding:12px 0}
+details{margin-top:16px;max-width:350px}code{font-size:12px;display:block;overflow-wrap:anywhere;padding-top:8px}
+:focus-visible{outline:3px solid white;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -67,47 +69,40 @@ h1{font-size:clamp(30px,8vw,48px);line-height:1;margin:0}
 <section class="hero" aria-labelledby="title">
 <img class="hero-art" src="city-hero.jpg" alt="" width="1672" height="941" fetchpriority="high">
 <div class="content">
-<div class="game-identity"><img class="game-icon" src="latinorp-game-icon.png" alt="Logotipo del juego" width="512" height="512"><div><p class="game-caption">Demo para Android</p><h1 id="title">Latino<span style="display:inline;color:var(--gold)">RP</span></h1></div></div>
-<dl class="meta" aria-live="polite">
-<div><dt>Versión</dt><dd id="version">—</dd></div>
-<div><dt>Peso</dt><dd id="size">—</dd></div>
+<div class="game-identity"><img class="game-icon" src="latinorp-game-icon.png" alt="Logotipo del juego" width="512" height="512"><div><p class="game-caption">Sitio oficial</p><h1 id="title">Latino<span style="display:inline;color:var(--gold)">RP</span></h1></div></div>
+<dl class="meta">
+<div><dt>Versión</dt><dd>1.9.216.26</dd></div>
+<div><dt>APK Android</dt><dd>81.8 MB</dd></div>
 </dl>
-<button class="download" type="button" id="download" aria-describedby="note" disabled><span id="button-text">Comprobando…</span><span class="arrow" aria-hidden="true">↓</span></button>
-<p class="note" id="note">Este archivo de demostración no instala el juego.</p>
-<p id="status" role="status" aria-live="polite"></p>
+<div class="release-state" id="status" role="status"><span aria-hidden="true"></span>Próximamente</div>
+<a id="get" hidden download>Descargar LatinoRP <span aria-hidden="true">↓</span></a>
+<p class="note" id="note">La descarga aparecerá aquí en cuanto publiquemos la versión oficial.</p>
+<button id="retry" type="button" hidden>Volver a comprobar</button>
+<details id="verify" hidden><summary>Ver huella SHA-256</summary><code>4e16a8284dc11f6dc2e08bbfcf949afcd2892394864003744201c65244162ba2</code></details>
 </div>
 </section>
 </main>
-<noscript>Activa JavaScript para consultar la demostración.</noscript><script type="module">
-import {RELEASE_URL, parseRelease} from './release.mjs';
+<script>
+const repo='JohanBrionis/latinorp-downloads',tag='v1.9.216.26',name='LatinoRP-1.9.216.26.apk';
 const $=id=>document.getElementById(id);
-let busy=false, lastCheck=0;
-const formatSize=bytes=>bytes>=1024**3?(bytes/1024**3).toFixed(2)+' GB':bytes>=1024**2?(bytes/1024**2).toFixed(1)+' MB':bytes>=1024?(bytes/1024).toFixed(1)+' KB':bytes+' B';
-async function check({download=false}={}){
- if(busy)return;
- busy=true; $('download').disabled=true; $('button-text').textContent=download?'Preparando descarga…':'Comprobando…';
- $('status').textContent='';
- const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);
- try{
-  const result=await fetch(RELEASE_URL,{cache:'no-cache',headers:{Accept:'application/vnd.github+json'},signal:ctl.signal});
-  if(!result.ok)throw Error();
-  const release=parseRelease(await result.json());
-  $('version').textContent=release.versionName;
-  $('size').textContent=formatSize(release.sizeBytes);
-  $('button-text').textContent='Descargar demo';
-  lastCheck=Date.now();
-  if(download)window.location.assign(release.downloadUrl);
- }catch{
-  $('version').textContent='—';$('size').textContent='—';
-  $('button-text').textContent='Reintentar';
-  $('status').textContent='La descarga no está disponible en este momento. Vuelve a intentarlo.';
- }finally{
-  clearTimeout(timeout);busy=false;$('download').disabled=false;
- }
+async function check(){
+ const ctl=new AbortController(), timeout=setTimeout(()=>ctl.abort(),9000);
+ $('retry').hidden=true;
+ try {
+  const r=await fetch('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,{cache:'no-store',signal:ctl.signal});
+  if(r.status===404){$('note').textContent='La descarga aparecerá aquí en cuanto publiquemos la versión oficial.';return}
+  if(!r.ok)throw Error();
+  const release=await r.json(), url='https://github.com/'+repo+'/releases/download/'+tag+'/'+name;
+  const asset=release.assets.find(a=>a.name===name);
+  if(release.tag_name!==tag||release.draft||release.prerelease||asset?.state!=='uploaded'||asset.size!==85774433||asset.digest!=='sha256:'+$('verify').querySelector('code').textContent||asset.browser_download_url!==url)throw Error();
+  $('status').hidden=true;$('get').href=url;$('get').hidden=false;$('verify').hidden=false;
+  $('note').textContent='Para entrar a la ciudad, abre LatinoRP desde el launcher.';
+ } catch {
+  $('note').textContent='No pudimos verificar la publicación. Inténtalo de nuevo en unos minutos.';
+  $('retry').hidden=false;
+ } finally {clearTimeout(timeout)}
 }
-$('download').addEventListener('click',()=>check({download:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastCheck>60000)check();});
-check();
+$('retry').onclick=check;check();
 </script>
 </body>
 </html>
