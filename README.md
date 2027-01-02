@@ -1,23 +1,17 @@
-# LatinoRP | Distribución de prueba
+# LatinoRP para Android
 
-Repositorio público de demostración: **no contiene un juego real ni un APK válido para Android**.
+[Descargar el juego](https://johanbrionis.github.io/latinorp-downloads/) · [Publicaciones](https://github.com/JohanBrionis/latinorp-downloads/releases) · [Launcher](https://latinorp-launcher.pages.dev/)
 
-- Landing: https://johanbrionis.github.io/latinorp-downloads/
-- Fuente única de la demo: https://api.github.com/repos/JohanBrionis/latinorp-downloads/releases/latest
-- Publicación vigente: https://github.com/JohanBrionis/latinorp-downloads/releases/latest
+## Atmósfera 2.3
 
-## Publicar otra simulación
+Esta distribución incluye el APK firmado de LatinoRP. Android conserva el identificador de versión 1.9.216.26 y el código 870151026 por compatibilidad con LatinoRP Launcher 1.1.8. La edición gráfica se identifica de forma exacta por su SHA-256. La instalación requiere compatibilidad con aplicaciones ARM de 32 bits.
 
-En **Actions > Publicar demo > Run workflow**, ejecuta el workflow desde main. Genera un archivo ZIP de prueba con extensión APK y metadatos internos, verifica su hash, publica una nueva release y, solamente después de comprobarla, elimina las publicaciones demo anteriores. No elimina fuentes ni releases ajenos a la demo.
+Instala la actualización sobre el juego anterior y entra desde el launcher. En la página de descargas encontrarás también las instrucciones para participar en la prueba del launcher.
 
-La versión se incrementa automáticamente. El navegador consulta GitHub cada vez que carga la landing. El botón no se habilita si no hay una release verificable. En el simulador se pueden comprobar los cuatro estados de instalación, actualización, versión vigente y versión desconocida.
+## Sincronización
 
-## Contrato de sincronización (solo demo)
+El archivo `game-release.json` contiene los metadatos públicos que se copian en el campo `gameRelease` del manifiesto del launcher. El botón de la web comprueba en GitHub Releases el nombre, la etiqueta, el estado de publicación, el tamaño, la URL y el SHA-256 antes de habilitar la descarga.
 
-La release incluye un bloque JSON con schemaVersion, simulated, versionCode, versionName, sizeBytes y sha256. El nombre del archivo, el tag, el tamaño y la suma deben coincidir. La demo solo admite simulated=true y nunca autoriza una conexión real.
+Para publicar una nueva edición, verifica el APK firmado, crea su release, actualiza el manifiesto y la página y comprueba la descarga pública antes de actualizar el launcher. Conserva las versiones anteriores para los usuarios que necesiten volver atrás.
 
-El código en release.mjs es el contrato de lectura y evaluación de prueba. Ejecutar node demo-tests.mjs para las pruebas unitarias.
-
-## Antes de cualquier uso en producción
-
-Se requiere un APK original o autorizado, firmado y verificado, una integración independiente con el launcher y otra con el servidor. Este repositorio no instala nada ni modifica proyectos externos. La autenticación y autorización real permanecerán deshabilitadas hasta que sean implementadas y verificadas por separado.
+El antiguo flujo denominado «Publicar demo» y sus pruebas son solo simulaciones. No se usan para distribuir el juego.

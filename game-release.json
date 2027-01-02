@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "appName": "LatinoRP",
+  "edition": "Atmósfera",
+  "version": "2.3",
+  "versionName": "1.9.216.26",
+  "versionCode": 870151026,
+  "channel": "stable",
+  "releaseDate": "2027-01-01",
+  "sizeBytes": 84619855,
+  "sizeMb": 84.6,
+  "minAndroidSdk": 12,
+  "abi": "armeabi-v7a",
+  "sha256": "ec30339b04e523f747900e314c0369c944daa4506f42a70a39793013914a3030",
+  "installPageUrl": "https://johanbrionis.github.io/latinorp-downloads/",
+  "downloadUrl": "https://github.com/JohanBrionis/latinorp-downloads/releases/download/atmosfera-v2.3/LatinoRP-Atmosfera-2.3.apk",
+  "tag": "atmosfera-v2.3",
+  "forceUpdate": false,
+  "releaseNotes": [
+    "Luces cálidas de noche, bruma a distancia y reflejos en el asfalto.",
+    "Cielo renovado al amanecer y al caer la tarde.",
+    "La lluvia y los copos del mirador aparecen cuando el servidor activa el clima."
+  ]
+}

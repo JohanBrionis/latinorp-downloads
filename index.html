@@ -86,34 +86,35 @@ details{margin-top:16px;max-width:350px}code{font-size:12px;display:block;overfl
 <div class="content">
 <div class="game-identity"><img class="game-icon" src="latinorp-game-icon.png" alt="Logotipo del juego" width="512" height="512"><div><p class="game-caption">Sitio oficial</p><h1 id="title">Latino<span style="display:inline;color:var(--gold)">RP</span></h1></div></div>
 <dl class="meta">
-<div><dt>Versión</dt><dd>1.9.216.26</dd></div>
-<div><dt>APK Android</dt><dd>81.8 MB</dd></div>
+<div><dt>Versión</dt><dd>Atmósfera 2.3</dd></div>
+<div><dt>APK Android</dt><dd>84,6 MB</dd></div>
 </dl>
-<div class="release-state" id="status" role="status"><span aria-hidden="true"></span>Próximamente</div>
+<div class="release-state" id="status" role="status"><span aria-hidden="true"></span>Comprobando la descarga…</div>
 <a id="get" hidden download>Descargar LatinoRP <span aria-hidden="true">↓</span></a>
-<p class="note" id="note">La descarga aparecerá aquí en cuanto publiquemos la versión oficial.</p>
+<p class="note" id="note">Instala el juego y entra a la ciudad desde LatinoRP Launcher.</p>
 <button id="retry" type="button" hidden>Volver a comprobar</button>
-<details id="verify" hidden><summary>Ver huella SHA-256</summary><code>4e16a8284dc11f6dc2e08bbfcf949afcd2892394864003744201c65244162ba2</code></details>
+<details id="verify" hidden><summary>Ver huella SHA-256</summary><code>ec30339b04e523f747900e314c0369c944daa4506f42a70a39793013914a3030</code></details>
 </div>
 </section>
 <footer class="footer-links"><a href="#prueba-launcher">Cómo participar en la prueba del launcher</a><a href="privacidad/">Política de privacidad</a><a href="eliminar-cuenta/">Eliminar cuenta</a></footer>
 </main>
 <script>
-const repo='JohanBrionis/latinorp-downloads',tag='v1.9.216.26',name='LatinoRP-1.9.216.26.apk';
+const repo='JohanBrionis/latinorp-downloads',tag='atmosfera-v2.3',name='LatinoRP-Atmosfera-2.3.apk';
 const $=id=>document.getElementById(id);
 async function check(){
  const ctl=new AbortController(), timeout=setTimeout(()=>ctl.abort(),9000);
- $('retry').hidden=true;
+ $('retry').hidden=true; $('status').hidden=false; $('status').textContent='Comprobando la descarga…'; $('get').hidden=true; $('verify').hidden=true; $('get').removeAttribute('href');
  try {
   const r=await fetch('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,{cache:'no-store',signal:ctl.signal});
-  if(r.status===404){$('note').textContent='La descarga aparecerá aquí en cuanto publiquemos la versión oficial.';return}
+  if(r.status===404)throw Error();
   if(!r.ok)throw Error();
   const release=await r.json(), url='https://github.com/'+repo+'/releases/download/'+tag+'/'+name;
   const asset=release.assets.find(a=>a.name===name);
-  if(release.tag_name!==tag||release.draft||release.prerelease||asset?.state!=='uploaded'||asset.size!==85774433||asset.digest!=='sha256:'+$('verify').querySelector('code').textContent||asset.browser_download_url!==url)throw Error();
+  if(release.tag_name!==tag||release.draft||release.prerelease||asset?.state!=='uploaded'||asset.size!==84619855||asset.digest!=='sha256:'+$('verify').querySelector('code').textContent||asset.browser_download_url!==url)throw Error();
   $('status').hidden=true;$('get').href=url;$('get').hidden=false;$('verify').hidden=false;
-  $('note').textContent='Para entrar a la ciudad, abre LatinoRP desde el launcher.';
+  $('note').textContent='Android muestra 1.9.216.26 también en esta edición. Instala el APK sobre el anterior y abre el juego desde el launcher. Requiere compatibilidad con ARM de 32 bits.';
  } catch {
+  $('status').textContent='Descarga sin verificar';
   $('note').textContent='No pudimos verificar la publicación. Inténtalo de nuevo en unos minutos.';
   $('retry').hidden=false;
  } finally {clearTimeout(timeout)}
